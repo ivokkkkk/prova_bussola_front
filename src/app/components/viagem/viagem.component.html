@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h2>Viagens</h2>
+
+  <div class="row mb-3">
+    <div class="col">
+      <input class="form-control" [(ngModel)]="viagem.nome" placeholder="Nome">
+    </div>
+    <div class="col">
+      <input type="date" class="form-control" [(ngModel)]="viagem.dataSaida">
+    </div>
+    <div class="col">
+      <input type="date" class="form-control" [(ngModel)]="viagem.dataChegada">
+    </div>
+    <div class="col">
+      <input type="number" class="form-control" [(ngModel)]="viagem.valor" placeholder="Valor">
+    </div>
+    <div class="col">
+      <button class="btn btn-primary me-2" (click)="save()">Salvar</button>
+      <button class="btn btn-secondary" (click)="limpar()">Limpar</button>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Data Saída</th>
+        <th>Data Chegada</th>
+        <th>Valor</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of viagens">
+        <td>{{v.id}}</td>
+        <td>{{v.nome}}</td>
+        <td>{{v.dataSaida}}</td>
+        <td>{{v.dataChegada}}</td>
+        <td>{{v.valor}}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="editar(v)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteById(v.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
